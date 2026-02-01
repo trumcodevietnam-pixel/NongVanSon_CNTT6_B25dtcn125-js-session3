@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      let soLuotMuon = parseInt(prompt("Hôm nay có bao nhiêu lượt mượn sách?"));
+
+      if (isNaN(soLuotMuon) || soLuotMuon <= 0) {
+        console.log(
+          "Dữ liệu nhập không hợp lệ. Vui lòng nhập một số nguyên dương.",
+        );
+      } else {
+        for (let i = 1; i <= soLuotMuon; i++) {
+          console.log(`--- Lượt mượn thứ ${i} ---`);
+          let tenNguoiMuon = prompt(`Nhập tên người mượn (Lượt ${i}):`);
+          let tenSach = prompt(`Nhập tên sách (Lượt ${i}):`);
+          let soNgayMuon = parseInt(
+            prompt(`Số ngày mượn (từ 1 đến 30 ngày) cho lượt ${i}:`),
+          );
+          if (soNgayMuon > 14) {
+            console.log(`Người mượn: ${tenNguoiMuon}`);
+            console.log(`Tên sách: ${tenSach}`);
+            console.log(
+              "Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)",
+            );
+          } else {
+            console.log(`Người mượn: ${tenNguoiMuon}`);
+            console.log(`Tên sách: ${tenSach}`);
+            console.log("Mượn thành công");
+          }
+        }
+        console.log("----------------------------");
+        console.log("THỐNG KÊ TRONG NGÀY");
+        console.log("Tổng số lượt mượn: " + soLuotMuon);
+      }
+    </script>
+  </body>
+</html>

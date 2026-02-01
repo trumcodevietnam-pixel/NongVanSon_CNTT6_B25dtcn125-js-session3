@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      let soLuotTra = parseInt(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
+      let tongLuotTra = 0;
+      let soLuotTraMuon = 0;
+
+      if (isNaN(soLuotTra) || soLuotTra <= 0) {
+        alert("Số lượng không hợp lệ. Vui lòng tải lại trang.");
+      } else {
+        for (let i = 1; i <= soLuotTra; i++) {
+          console.log(`--- Lượt trả thứ ${i} ---`);
+          let tenNguoiTra = prompt(`Tên người trả (Lượt ${i}):`);
+          let tenSach = prompt(`Tên sách (Lượt ${i}):`);
+          let soNgayThucTe;
+          do {
+            soNgayThucTe = parseInt(
+              prompt(
+                `Số ngày đã mượn thực tế cho cuốn "${tenSach}" (phải >= 1):`,
+              ),
+            );
+            if (isNaN(soNgayThucTe) || soNgayThucTe < 1) {
+              alert("Số ngày không hợp lệ! Vui lòng nhập lại số nguyên >= 1.");
+            }
+          } while (isNaN(soNgayThucTe) || soNgayThucTe < 1);
+          if (soNgayThucTe <= 14) {
+            console.log("Kết quả: Trả đúng hạn");
+          } else if (soNgayThucTe >= 15 && soNgayThucTe <= 21) {
+            console.log("Kết quả: Trả muộn nhẹ - Phạt nhắc nhở");
+            soLuotTraMuon++;
+          } else {
+            console.log(
+              "Kết quả: Quá hạn nghiêm trọng - Cần ghi biên bản phạt",
+            );
+            soLuotTraMuon++;
+          }
+
+          tongLuotTra++;
+        }
+
+        console.log("----------------------------");
+        console.log("THỐNG KÊ CHI TIẾT:");
+        console.log("- Tổng số lượt trả sách: " + tongLuotTra);
+        console.log("- Số lượt trả muộn (>= 15 ngày): " + soLuotTraMuon);
+      }
+    </script>
+  </body>
+</html>

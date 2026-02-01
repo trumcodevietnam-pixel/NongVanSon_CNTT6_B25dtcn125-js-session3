@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      let count = 0;
+      while (count < 3) {
+        let password = prompt("Nhập mật khẩu");
+        if (password === "admin123") {
+          console.log("Đăng nhập thành công");
+          break;
+        } else {
+          console.log(`Sai mật khẩu lần thứ ${count + 1}`);
+          count++;
+        }
+      }
+      if (count === 3) {
+        console.log("Hệ thống bị khóa");
+      } else {
+        do {
+          let choice = +prompt(`
+            
+            Chọn chức năng:
+            1 - Nhập lô sách mới
+            2 - Vẽ sơ đồ kệ sách
+            3 - Thoát
+            `);
+          switch (choice) {
+            case 1:
+              let n = parseInt(prompt("Bạn muốn nhập bao nhiêu cuốn sách?"));
+              let tongTien = 0;
+
+              for (let i = 1; i <= n; i++) {
+                let gia = parseFloat(
+                  prompt(`Nhập giá tiền cuốn sách thứ ${i}:`),
+                );
+
+                if (isNaN(gia) || gia <= 0) {
+                  console.error("Giá tiền không hợp lệ! Bỏ qua cuốn này.");
+                  continue;
+                }
+                tongTien += gia;
+              }
+              console.log(`--- Kết quả Nhập kho ---`);
+              console.log(
+                `Tổng giá trị nhập kho đợt này là: ${tongTien.toLocaleString()} VND`,
+              );
+              alert(`Tổng giá trị nhập kho: ${tongTien.toLocaleString()})`);
+              break;
+            case 2:
+              console.log("--- SƠ ĐỒ VỊ TRÍ KỆ SÁCH ---");
+              for (let khu = 1; khu <= 3; khu++) {
+                for (let ke = 1; ke <= 5; ke++) {
+                  if (khu === 2 && ke === 3) {
+                    console.log(`Khu vực ${khu} - Kệ ${ke} (Đang sửa chữa)`);
+                    continue;
+                  }
+                  console.log(`Khu vực ${khu} - Kệ ${ke}`);
+                }
+              }
+              break;
+            case 3:
+              console.log("Thoát chương trình");
+              break;
+            default:
+              console.log("Lựa chọn không hợp lệ!");
+              break;
+          }
+        } while (choice !== 3);
+      }
+    </script>
+  </body>
+</html>

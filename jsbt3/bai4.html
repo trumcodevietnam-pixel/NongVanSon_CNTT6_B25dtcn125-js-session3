@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <script>
+      let tongSachKiemKe = 0;
+      let soSachMat = 0;
+      let soSachHetHang = 0;
+      let soSachTonKhoNhieu = 0;
+      let soSachTonKhoBinhThuong = 0;
+      console.log("--- BẮT ĐẦU PHIÊN KIỂM KÊ SÁCH ---");
+      while (true) {
+        let luaChon = prompt(
+          "Tiếp tục kiểm kê sách tiếp theo? (có/không)",
+        ).toLowerCase();
+
+        if (luaChon === "không") {
+          break;
+        } else if (luaChon !== "có") {
+          alert("Vui lòng chỉ nhập 'có' hoặc 'không'.");
+          continue;
+        }
+
+        let maSach = prompt("Nhập Mã sách (không được để trống):");
+
+        if (!maSach || maSach.trim() === "") {
+          alert("Mã sách không được để trống! Vui lòng nhập lại.");
+          continue;
+        }
+
+        let tenSach = prompt("Nhập Tên sách:");
+        let soLuongThucTe = parseInt(
+          prompt(`Số lượng thực tế của "${tenSach}" trong kho (>= 0):`),
+        );
+        let tinhTrang = parseInt(
+          prompt("Tình trạng sách (Nhập 1: Bình thường | 2: Mất):"),
+        );
+
+        if (
+          isNaN(soLuongThucTe) ||
+          soLuongThucTe < 0 ||
+          (tinhTrang !== 1 && tinhTrang !== 2)
+        ) {
+          alert(
+            "Dữ liệu số lượng hoặc tình trạng không hợp lệ. Vui lòng nhập lại cuốn này.",
+          );
+          continue;
+        }
+
+        if (tinhTrang === 2) {
+          console.log(`Sách: ${tenSach} [${maSach}] -> Phân loại: Sách mất`);
+          soSachMat++;
+        } else if (tinhTrang === 1 && soLuongThucTe === 0) {
+          console.log(
+            `Sách: ${tenSach} [${maSach}] -> Phân loại: Sách hết (vẫn còn trong hệ thống)`,
+          );
+          soSachHetHang++;
+        } else if (tinhTrang === 1 && soLuongThucTe >= 10) {
+          console.log(
+            `Sách: ${tenSach} [${maSach}] -> Phân loại: Sách tồn kho nhiều`,
+          );
+          soSachTonKhoNhieu++;
+        } else if (
+          tinhTrang === 1 &&
+          soLuongThucTe >= 1 &&
+          soLuongThucTe <= 9
+        ) {
+          console.log(
+            `Sách: ${tenSach} [${maSach}] -> Phân loại: Sách tồn kho bình thường`,
+          );
+          soSachTonKhoBinhThuong++;
+        }
+
+        tongSachKiemKe++;
+      }
+
+      console.log("-----------------------------------------");
+      console.log("BÁO CÁO KẾT THÚC PHIÊN KIỂM KÊ:");
+      console.log(`- Tổng số sách đã kiểm kê: ${tongSachKiemKe} cuốn`);
+      console.log(`- Số sách mất: ${soSachMat} cuốn`);
+      console.log(`- Số sách hết hàng: ${soSachHetHang} cuốn`);
+      console.log(`- Số sách tồn kho nhiều: ${soSachTonKhoNhieu} cuốn`);
+      console.log(
+        `- Số sách tồn kho bình thường: ${soSachTonKhoBinhThuong} cuốn`,
+      );
+      console.log("-----------------------------------------");
+    </script>
+  </body>
+</html>
